@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { couplesData } from '../data/mockData';
 import EditableText from './EditableText';
@@ -11,6 +11,8 @@ export default function Hero() {
   const [isEditingBg, setIsEditingBg] = useState(false);
 
   const currentBg = siteData.hero?.backgroundUrl || "https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2000&auto=format&fit=crop";
+  const boyName = siteData.hero?.boyName || couplesData.fauzan.name;
+  const girlName = siteData.hero?.girlName || couplesData.partner.name;
 
   return (
     <div className="relative min-h-screen flex items-center justify-center pt-20">
@@ -48,14 +50,36 @@ export default function Hero() {
 
       {/* Main Content */}
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center">
-        <motion.p 
+        <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="text-burgundy font-medium tracking-widest uppercase text-sm mb-4"
+          className="text-burgundy font-medium tracking-widest uppercase text-sm mb-4 flex items-center justify-center gap-2"
         >
-          {couplesData.fauzan.name} & {couplesData.partner.name}
-        </motion.p>
+          {editMode ? (
+            <input 
+              type="text" 
+              value={boyName} 
+              onChange={(e) => updateData('hero', 'boyName', e.target.value)} 
+              className="bg-transparent border-b border-pink-300 outline-none w-24 text-right text-pink-600 font-bold"
+            />
+          ) : (
+            <span>{boyName}</span>
+          )}
+          
+          <span className="mx-2">&</span>
+          
+          {editMode ? (
+            <input 
+              type="text" 
+              value={girlName} 
+              onChange={(e) => updateData('hero', 'girlName', e.target.value)} 
+              className="bg-transparent border-b border-pink-300 outline-none w-24 text-left text-pink-600 font-bold"
+            />
+          ) : (
+            <span>{girlName}</span>
+          )}
+        </motion.div>
         
         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: 0.2 }}>
           <EditableText 
@@ -73,14 +97,14 @@ export default function Hero() {
             section="hero" 
             dbKey="paragraph1" 
             defaultText="Dua insan, kenangan tak terhitung, dan banyak tempat yang masih menanti kita." 
-            className="text-lg md:text-xl text-dark/70 mb-10 font-sans max-w-2xl block"
+            className="text-lg md:text-xl text-dark/70 mb-10 font-sans max-w-2xl block mx-auto"
             multiline
           />
         </motion.div>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 1 }}>
           <a href="#story" className="inline-block bg-burgundy text-white px-8 py-4 rounded-full font-medium hover:bg-opacity-90 transition-all hover:scale-105 shadow-soft">
-            Jelajahi Kisah Kita 💖
+            Jelajahi Kisah Kita 🤍
           </a>
         </motion.div>
 
@@ -90,7 +114,7 @@ export default function Hero() {
             section="hero" 
             dbKey="paragraph2" 
             defaultText='"Setiap kisah cinta itu indah, tapi kisah kita adalah favoritku."' 
-            className="mt-16 font-script text-2xl md:text-3xl text-brown block"
+            className="mt-16 font-script text-2xl md:text-3xl text-brown block mx-auto"
             multiline
           />
         </motion.div>
